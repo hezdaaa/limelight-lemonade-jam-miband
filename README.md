@@ -1,5 +1,9 @@
 # LimeLight Lemonade Jam · 小米手环移植版
 
+> 📦 **下载与更新已迁移** → **[hezdaaa 的 gal 移植合集](https://github.com/hezdaaa/hezdaaa-gal-ports)** · [Releases](https://github.com/hezdaaa/hezdaaa-gal-ports/releases)
+>
+> 本仓库继续作为源码 / 转换脚本仓库；安装包请到合集 Releases 下载。
+
 > 将柚子社（Yuzusoft）2025 年最新作《**ライムライト・レモネードジャム**》（LimeLight Lemonade Jam）完整移植到**小米手环**（快应用，336×480 竖屏）的非官方粉丝项目。
 
 一个关于「音乐、伙伴与恋爱」的故事：贝斯手男主在街头偶遇弹唱少女惠凪，组成乐队「Lemonade Factory」——现在，你可以把整个乐队装进手腕里。
