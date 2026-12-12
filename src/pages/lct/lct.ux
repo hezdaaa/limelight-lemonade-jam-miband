@@ -1,409 +1,337 @@
-<template> 
-    <div class="page"> 
-    <img class="bcg"src="/common/bcgi/空_夕_夏.jpg"></img> 
+<template>
+    <div class="page">
+    <img class="bcg" src="/common/bg/画面_黒.jpg"></img>
 
         <scroll id="mainScroll" class="scroll" scroll-y="{{true}}">
-            <!-- 共通线（包含主线所有章节 + 选项） -->
             <div class="page1" if="{{page === 1}}">
-                <div class="content1">
-                    <text class="mid1">共通线</text>
-                </div>
-                <!-- 主线所有章节 -->
-                <div for="{{commonChapters}}" tid="line" class="content" @click="loadStart($item.line)">
+                <div class="content1"><text class="mid1">共通线</text></div>
+                <div for="{{commonChapters}}" tid="line" class="content" onclick="loadStart($item.line)">
                     <text class="mid">{{$item.label}}</text>
                 <text class="mid2">↓</text>
                 </div>
-                <text class="mid">◆</text>
-                <text class="mid2"></text>
+                <text class="mid">◆</text><text class="mid2"></text>
             </div>
 
-            <!-- 阳见 惠凪 -->
+            <!-- 恵凪线 -->
             <div class="page1" if="{{page === 2}}">
-                <div class="content1">
-                    <text class="mid1">阳见 惠凪</text>
-                </div>
-                <div for="{{megumiChapters}}" tid="line" class="content" @click="loadStart($item.line)">
+                <div class="content1"><text class="mid1">恵凪</text></div>
+                <div for="{{route2Chapters}}" tid="line" class="content" onclick="loadStart($item.line)">
                     <text class="mid">{{$item.label}}</text>
                 <text class="mid2">↓</text>
                 </div>
-                <text class="mid"@click="loadStart(24546)">后日谈</text>
-                <text class="mid2"></text>
+                <text class="mid" onclick="loadStart(26173)">后日谈</text>
+                <text class="mid">◆</text><text class="mid2"></text>
             </div>
 
-            <!-- 隐 杏珠 -->
+            <!-- 杏珠线 -->
             <div class="page1" if="{{page === 3}}">
-                <div class="content1">
-                    <text class="mid1">隐 杏珠</text>
-                </div>
-                <div for="{{anzuChapters}}" tid="line" class="content" @click="loadStart($item.line)">
+                <div class="content1"><text class="mid1">杏珠</text></div>
+                <div for="{{route3Chapters}}" tid="line" class="content" onclick="loadStart($item.line)">
                     <text class="mid">{{$item.label}}</text>
                 <text class="mid2">↓</text>
                 </div>
-                <text class="mid"@click="loadStart(54247)">后日谈</text>
-                <text class="mid2"></text>
+                <text class="mid" onclick="loadStart(35026)">后日谈</text>
+                <text class="mid">◆</text><text class="mid2"></text>
             </div>
 
-            <!-- 嶌越 月望 -->
+            <!-- 月望线 -->
             <div class="page1" if="{{page === 4}}">
-                <div class="content1">
-                    <text class="mid1">嶌越 月望</text>
-                </div>
-                <div for="{{tsukimiChapters}}" tid="line" class="content" @click="loadStart($item.line)">
+                <div class="content1"><text class="mid1">月望</text></div>
+                <div for="{{route4Chapters}}" tid="line" class="content" onclick="loadStart($item.line)">
                     <text class="mid">{{$item.label}}</text>
                 <text class="mid2">↓</text>
                 </div>
-                <text class="mid"@click="loadStart(67285)">后日谈</text>
-                <text class="mid2"></text>
+                <text class="mid" onclick="loadStart(48038)">后日谈</text>
+                <text class="mid">◆</text><text class="mid2"></text>
             </div>
 
-            <!-- 二见原 莉莉子 -->
+            <!-- 莉々子线 -->
             <div class="page1" if="{{page === 5}}">
-                <div class="content1">
-                    <text class="mid1">二见原 莉莉子</text>
-                </div>
-                <div for="{{ririkoChapters}}" tid="line" class="content" @click="loadStart($item.line)">
+                <div class="content1"><text class="mid1">莉々子</text></div>
+                <div for="{{route5Chapters}}" tid="line" class="content" onclick="loadStart($item.line)">
                     <text class="mid">{{$item.label}}</text>
                 <text class="mid2">↓</text>
                 </div>
-                <text class="mid"@click="loadStart(34397)">后日谈</text>
-                <text class="mid2"></text>
+                <text class="mid" onclick="loadStart(58201)">后日谈</text>
+                <text class="mid">◆</text><text class="mid2"></text>
             </div>
 
-            <!-- 砾川 美玖 -->
+            <!-- 美玖线 -->
             <div class="page1" if="{{page === 6}}">
-                <div class="content1">
-                    <text class="mid1">砾川 美玖</text>
-                </div>
-                <div for="{{mikuChapters}}" tid="line" class="content" @click="loadStart($item.line)">
+                <div class="content1"><text class="mid1">美玖</text></div>
+                <div for="{{route6Chapters}}" tid="line" class="content" onclick="loadStart($item.line)">
                     <text class="mid">{{$item.label}}</text>
                 <text class="mid2">↓</text>
                 </div>
-                <text class="mid"@click="loadStart(45171)">后日谈</text>
-                <text class="mid2"></text>
+                <text class="mid" onclick="loadStart(64197)">后日谈</text>
+                <text class="mid">◆</text><text class="mid2"></text>
             </div>
 
-            <!-- 茶园 那优花 -->
+            <!-- 那優花线 -->
             <div class="page1" if="{{page === 7}}">
-                <div class="content1">
-                    <text class="mid1">茶园 那优花</text>
-                </div>
-                <div for="{{nayukaChapters}}" tid="line" class="content" @click="loadStart($item.line)">
+                <div class="content1"><text class="mid1">那優花</text></div>
+                <div for="{{route7Chapters}}" tid="line" class="content" onclick="loadStart($item.line)">
                     <text class="mid">{{$item.label}}</text>
                 <text class="mid2">↓</text>
                 </div>
-                <text class="mid"@click="loadStart(39924)">后日谈</text>
-                <text class="mid2"></text>
+                <text class="mid" onclick="loadStart(69129)">后日谈</text>
+                <text class="mid">◆</text><text class="mid2"></text>
             </div>
-        </scroll>
-            <img class="bt"src="/common/bt.png"></img> 
-            <img class="hd"src="/common/hd.png"></img> 
+
+</scroll>
+            <img class="bt" src="/common/bt.png"></img>
+            <img class="hd" src="/common/hd.png"></img>
 
             <text class="title1">点击跳转至对应进度</text>
             <div class="header">
-                <text class="title">流程图</text> 
+                <text class="title">流程图</text>
             </div>
-        <img class="back-btn" src="/common/back.png" onclick="back"></img> 
-        <img class="last-btn" src="/common/back.png" onclick="last"></img> 
+        <img class="back-btn" src="/common/back.png" onclick="back"></img>
+        <img class="last-btn" src="/common/back.png" onclick="last"></img>
         <img class="enter-btn" src="/common/go.png" onclick="enter"></img>
 
-    </div> 
-</template> 
+        <!-- 页面切换遮罩（fx 风格横向布帘） -->
+        <div class="page-transition-mask" if="{{maskVisible}}" style="left: {{maskX}}px;">
+</div>
+    </div>
+</template>
 
-<script> 
+<script>
 import storage from '@system.storage'
-import router from '@system.router' 
+import { initMask, enterPage, goPage, goBack as navBack, resetNav } from '../../common/nav.js'
 
-export default { 
-    data:{ 
-        page:1,
-        // 共通线所有主线章节
-        commonChapters: [
-            { line: 1, label: 'CHAPTER0-1' },
-            { line: 609, label: 'CHAPTER0-2' },
-            { line: 1248, label: 'CHAPTER1-1' },
-            { line: 2052, label: 'CHAPTER1-2' },
-            { line: 2709, label: 'CHAPTER1-3' },
-            { line: 2961, label: 'CHAPTER1-4' },
-            { line: 3262, label: 'CHAPTER1-5' },
-            { line: 3613, label: '[选项1]' },   // 插入选项
-            { line: 3922, label: 'CHAPTER1-6' },
-            { line: 4000, label: 'CHAPTER2-1' },
-            { line: 4701, label: 'CHAPTER2-2' },
-            { line: 4999, label: 'CHAPTER2-3' },
-            { line: 5496, label: 'CHAPTER2-4' },
-            { line: 5894, label: 'CHAPTER2-5' },
-            { line: 5954, label: '[选项2]' },
-            { line: 6425, label: 'CHAPTER2-6' },
-            { line: 6926, label: 'CHAPTER3-1' },
-            { line: 7200, label: 'CHAPTER3-2' },
-            { line: 7580, label: 'CHAPTER3-3' },
-            { line: 7705, label: '[选项3]' },
-            { line: 8169, label: 'CHAPTER3-4' },
-            { line: 8340, label: 'CHAPTER3-5' },
-            { line: 8464, label: 'CHAPTER3-6' },
-            { line: 8872, label: 'CHAPTER4-1' },
-            { line: 9190, label: 'CHAPTER4-2' },
-            { line: 9413, label: 'CHAPTER4-3' },
-            { line: 9698, label: 'CHAPTER4-4' },
-            { line: 10032, label: 'CHAPTER4-5' },
-            { line: 10130, label: 'CHAPTER4-6' },
-            { line: 10340, label: 'CHAPTER4-7' },
-            { line: 10549, label: 'CHAPTER5-1' },
-            { line: 10819, label: 'CHAPTER5-2' },
-            { line: 11132, label: 'CHAPTER5-3' },
-            { line: 11282, label: '[选项4]' },
-            { line: 11566, label: '[选项5]' },
-            { line: 11693, label: '[选项6]' },
-            { line: 11905, label: 'CHAPTER5-4' },
-            { line: 12080, label: '[选项7]' },
-            { line: 12603, label: 'CHAPTER5-5' },
-            { line: 12692, label: 'CHAPTER5-6' },
-            { line: 13044, label: 'CHAPTER5-7' },
-            { line: 13090, label: 'CHAPTER5-8' },
-            { line: 13402, label: 'CHAPTER6-1' },
-            { line: 13498, label: 'CHAPTER6-2' },
-            { line: 13737, label: 'CHAPTER6-3' },
-            { line: 13948, label: 'CHAPTER6-4' },
-            { line: 14099, label: 'CHAPTER6-5' }
-        ],
-        megumiChapters: [
-            { line: 14848, label: 'CHAPTER7-1' },
-            { line: 15027, label: 'CHAPTER7-2' },
-            { line: 15505, label: 'CHAPTER7-3' },
-            { line: 15618, label: 'CHAPTER7-4' },
-            { line: 16089, label: 'CHAPTER7-5' },
-            { line: 16322, label: 'CHAPTER7-6' },
-            { line: 16706, label: 'CHAPTER8-1' },
-            { line: 16830, label: 'CHAPTER8-2' },
-            { line: 17318, label: 'CHAPTER8-3' },
-            { line: 17816, label: 'CHAPTER8-4' },
-            { line: 18294, label: 'CHAPTER8-5' },
-            { line: 18473, label: 'CHAPTER8-6' },
-            { line: 19317, label: 'CHAPTER9-1' },
-            { line: 19758, label: 'CHAPTER9-2' },
-            { line: 20669, label: 'CHAPTER9-3' },
-            { line: 20785, label: 'CHAPTER9-4' },
-            { line: 20877, label: 'CHAPTER9-5' },
-            { line: 21589, label: 'CHAPTER9-6' },
-            { line: 21934, label: 'CHAPTER9-7' },
-            { line: 22017, label: 'CHAPTER10-1' },
-            { line: 22064, label: 'CHAPTER10-2' },
-            { line: 22394, label: 'CHAPTER10-3' },
-            { line: 22649, label: 'CHAPTER10-4' },
-            { line: 22881, label: 'CHAPTER10-5' },
-            { line: 22971, label: 'CHAPTER10-6' },
-            { line: 23254, label: 'CHAPTER11-1' },
-            { line: 23289, label: 'CHAPTER11-2' },
-            { line: 23338, label: 'CHAPTER11-3' },
-            { line: 23446, label: 'CHAPTER11-4' },
-            { line: 24246, label: 'CHAPTER12-1' },
-            { line: 24442, label: 'CHAPTER13-1' }
-        ],
-        anzuChapters: [
-            { line: 46012, label: 'CHAPTER7-1' },
-            { line: 46057, label: 'CHAPTER7-2' },
-            { line: 46143, label: 'CHAPTER7-3' },
-            { line: 46214, label: 'CHAPTER7-4' },
-            { line: 46507, label: 'CHAPTER7-5' },
-            { line: 46757, label: 'CHAPTER7-6' },
-            { line: 46844, label: 'CHAPTER7-7' },
-            { line: 46995, label: 'CHAPTER7-8' },
-            { line: 47099, label: 'CHAPTER7-9' },
-            { line: 47280, label: 'CHAPTER7-10' },
-            { line: 47493, label: 'CHAPTER8-1' },
-            { line: 47714, label: 'CHAPTER8-2' },
-            { line: 47813, label: 'CHAPTER8-3' },
-            { line: 48003, label: 'CHAPTER8-4' },
-            { line: 48523, label: 'CHAPTER8-5' },
-            { line: 48646, label: 'CHAPTER8-6' },
-            { line: 48815, label: 'CHAPTER8-7' },
-            { line: 48873, label: 'CHAPTER8-8' },
-            { line: 48963, label: 'CHAPTER8-9' },
-            { line: 49199, label: 'CHAPTER9-1' },
-            { line: 49391, label: 'CHAPTER9-2' },
-            { line: 49639, label: 'CHAPTER9-3' },
-            { line: 49936, label: 'CHAPTER9-4' },
-            { line: 50135, label: 'CHAPTER9-5' },
-            { line: 51130, label: 'CHAPTER10-1' },
-            { line: 51653, label: 'CHAPTER10-2' },
-            { line: 51735, label: 'CHAPTER10-3' },
-            { line: 51961, label: 'CHAPTER10-4' },
-            { line: 52151, label: 'CHAPTER10-5' },
-            { line: 52485, label: 'CHAPTER10-6' },
-            { line: 52709, label: 'CHAPTER10-7' },
-            { line: 52869, label: 'CHAPTER10-8' },
-            { line: 52930, label: 'CHAPTER11-1' },
-            { line: 53399, label: 'CHAPTER11-2' },
-            { line: 53478, label: 'CHAPTER11-3' },
-            { line: 54098, label: 'CHAPTER12-1' }
-        ],
-        tsukimiChapters: [
-            { line: 55039, label: 'CHAPTER6-6' },  // 属于月望线
-            { line: 55201, label: 'CHAPTER7-1' },
-            { line: 55635, label: 'CHAPTER7-2' },
-            { line: 56120, label: 'CHAPTER7-3' },
-            { line: 56421, label: 'CHAPTER7-4' },
-            { line: 56534, label: 'CHAPTER7-5' },
-            { line: 56843, label: 'CHAPTER7-6' },
-            { line: 57071, label: 'CHAPTER7-7' },
-            { line: 57139, label: 'CHAPTER7-8' },
-            { line: 57573, label: 'CHAPTER7-9' },
-            { line: 57620, label: 'CHAPTER7-10' },
-            { line: 57792, label: 'CHAPTER7-11' },
-            { line: 57861, label: 'CHAPTER7-12' },
-            { line: 57921, label: 'CHAPTER7-13' },
-            { line: 58385, label: 'CHAPTER7-14' },
-            { line: 58957, label: 'CHAPTER7-15' },
-            { line: 59168, label: 'CHAPTER7-16' },
-            { line: 59296, label: 'CHAPTER7-17' },
-            { line: 59417, label: 'CHAPTER7-18' },
-            { line: 59517, label: 'CHAPTER7-19' },
-            { line: 59635, label: 'CHAPTER7-20' },
-            { line: 59877, label: 'CHAPTER7-21' },
-            { line: 59928, label: 'CHAPTER7-22' },
-            { line: 60225, label: 'CHAPTER7-23' },
-            { line: 60473, label: 'CHAPTER8-1' },
-            { line: 60831, label: 'CHAPTER8-2' },
-            { line: 61555, label: 'CHAPTER8-3' },
-            { line: 61735, label: 'CHAPTER8-4' },
-            { line: 61929, label: 'CHAPTER8-5' },
-            { line: 61987, label: 'CHAPTER8-6' },
-            { line: 62406, label: 'CHAPTER8-7' },
-            { line: 62563, label: 'CHAPTER8-8' },
-            { line: 62797, label: 'CHAPTER8-9' },
-            { line: 63856, label: 'CHAPTER8-10' },
-            { line: 64044, label: 'CHAPTER8-11' },
-            { line: 64067, label: 'CHAPTER8-12' },
-            { line: 64181, label: 'CHAPTER8-13' },
-            { line: 64430, label: 'CHAPTER8-14' },
-            { line: 64553, label: 'CHAPTER8-15' },
-            { line: 64790, label: 'CHAPTER8-16' },
-            { line: 64810, label: 'CHAPTER8-17' },
-            { line: 65808, label: 'CHAPTER8-18' },
-            { line: 65995, label: 'CHAPTER8-19' },
-            { line: 66121, label: 'CHAPTER9-1' },
-            { line: 66858, label: 'CHAPTER9-2' },
-            { line: 67096, label: 'CHAPTER9-3' },
-            { line: 67192, label: 'CHAPTER10-1' },
-            { line: 67251, label: 'CHAPTER11-1' }
-        ],
-        ririkoChapters: [
-            { line: 25170, label: 'CHAPTER7-1' },
-            { line: 25653, label: 'CHAPTER7-2' },
-            { line: 25870, label: 'CHAPTER7-3' },
-            { line: 26482, label: 'CHAPTER7-4' },
-            { line: 26535, label: 'CHAPTER7-5' },
-            { line: 26596, label: 'CHAPTER7-6' },
-            { line: 26849, label: 'CHAPTER7-7' },
-            { line: 26913, label: 'CHAPTER8-1' },
-            { line: 27402, label: 'CHAPTER8-2' },
-            { line: 27451, label: 'CHAPTER8-3' },
-            { line: 28085, label: 'CHAPTER8-4' },
-            { line: 28334, label: 'CHAPTER8-5' },
-            { line: 28658, label: 'CHAPTER8-6' },
-            { line: 28727, label: 'CHAPTER8-7' },
-            { line: 28872, label: 'CHAPTER8-8' },
-            { line: 29812, label: 'CHAPTER8-9' },
-            { line: 29975, label: 'CHAPTER8-10' },
-            { line: 30348, label: 'CHAPTER8-11' },
-            { line: 31164, label: 'CHAPTER9-1' },
-            { line: 31569, label: 'CHAPTER9-2' },
-            { line: 31995, label: 'CHAPTER9-3' },
-            { line: 32086, label: 'CHAPTER9-4' },
-            { line: 32419, label: 'CHAPTER9-5' },
-            { line: 32739, label: 'CHAPTER9-6' },
-            { line: 32782, label: 'CHAPTER9-7' },
-            { line: 33778, label: 'CHAPTER9-8' },
-            { line: 33820, label: 'CHAPTER10-1' },
-            { line: 33885, label: 'CHAPTER10-2' },
-            { line: 33943, label: 'CHAPTER10-3' },
-            { line: 33970, label: 'CHAPTER10-4' },
-            { line: 34340, label: 'CHAPTER10-5' }
-        ],
-        mikuChapters: [
-            { line: 40613, label: 'CHAPTER7-1' },
-            { line: 40700, label: 'CHAPTER7-2' },
-            { line: 40790, label: 'CHAPTER7-3' },
-            { line: 41086, label: 'CHAPTER7-4' },
-            { line: 41177, label: 'CHAPTER7-5' },
-            { line: 41592, label: 'CHAPTER7-6' },
-            { line: 42034, label: 'CHAPTER7-7' },
-            { line: 42302, label: 'CHAPTER7-8' },
-            { line: 42535, label: 'CHAPTER7-9' },
-            { line: 43127, label: 'CHAPTER8-1' },
-            { line: 43965, label: 'CHAPTER9-1' },
-            { line: 44205, label: 'CHAPTER9-2' },
-            { line: 44523, label: 'CHAPTER10-1' },
-            { line: 45121, label: 'CHAPTER10-2' }
-        ],
-        nayukaChapters: [
-            { line: 35096, label: 'CHAPTER7-1' },
-            { line: 35719, label: 'CHAPTER7-2' },
-            { line: 35764, label: 'CHAPTER7-3' },
-            { line: 36226, label: 'CHAPTER8-1' },
-            { line: 36519, label: 'CHAPTER8-2' },
-            { line: 36793, label: 'CHAPTER8-3' },
-            { line: 36880, label: 'CHAPTER8-4' },
-            { line: 37107, label: 'CHAPTER8-5' },
-            { line: 37151, label: 'CHAPTER8-6' },
-            { line: 37226, label: 'CHAPTER9-1' },
-            { line: 37405, label: 'CHAPTER9-2' },
-            { line: 37462, label: 'CHAPTER9-3' },
-            { line: 38183, label: 'CHAPTER9-4' },
-            { line: 38257, label: 'CHAPTER9-5' },
-            { line: 38870, label: 'CHAPTER9-6' },
-            { line: 38990, label: 'CHAPTER9-7' },
-            { line: 39175, label: 'CHAPTER10-1' },
-            { line: 39889, label: 'CHAPTER11-1' }
-        ]
-    }, 
-    loadStart(a){
-        storage.set({
-          key: 'readProgress',
-          value: JSON.stringify(a),
-          success: () => console.log('进度设置成功'),
-          fail: (error) => console.error('进度设置失败:', error)
+export default {
+  "data": {
+    "maskVisible": false,
+    "maskX": 0,
+    "page": 1,
+    "commonChapters": [
+      {"line": 1, "label": "[PROLOGUE 1]"},
+      {"line": 609, "label": "[PROLOGUE 2]"},
+      {"line": 1248, "label": "[陽見恵凪]"},
+      {"line": 1613, "label": "1-1"},
+      {"line": 2417, "label": "1-2"},
+      {"line": 3074, "label": "[CHAPTER1-3]"},
+      {"line": 3626, "label": "1-5"},
+      {"line": 4287, "label": "1-6"},
+      {"line": 4365, "label": "[陽見恵凪]"},
+      {"line": 4737, "label": "2-1"},
+      {"line": 5438, "label": "2-2"},
+      {"line": 6232, "label": "2-4"},
+      {"line": 7160, "label": "2-6"},
+      {"line": 7661, "label": "3-1"},
+      {"line": 8314, "label": "3-3"},
+      {"line": 9073, "label": "3-5"},
+      {"line": 9603, "label": "[二見原莉々子]"},
+      {"line": 9795, "label": "4-1"},
+      {"line": 10335, "label": "4-3"},
+      {"line": 10953, "label": "4-5"},
+      {"line": 11468, "label": "[隠杏珠]"},
+      {"line": 11838, "label": "5-1"},
+      {"line": 12420, "label": "5-3"},
+      {"line": 13193, "label": "5-4"},
+      {"line": 13980, "label": "5-6"},
+      {"line": 14688, "label": "[嶌越月望]"},
+      {"line": 15041, "label": "6-1"},
+      {"line": 15585, "label": "6-4"},
+      {"line": 16082, "label": "[Graduation]"}
+    ],
+    "route2Chapters": [
+      {"line": 16482, "label": "01　7-1"},
+      {"line": 17138, "label": "02　7-3"},
+      {"line": 17721, "label": "03　7-5"},
+      {"line": 18337, "label": "04　8-1"},
+      {"line": 18948, "label": "05　8-3"},
+      {"line": 19446, "label": "06　8-4"},
+      {"line": 20102, "label": "07　8-6"},
+      {"line": 20947, "label": "08　9-1"},
+      {"line": 21388, "label": "09　9-2"},
+      {"line": 22302, "label": "10　9-3"},
+      {"line": 22509, "label": "11　9-5"},
+      {"line": 23223, "label": "12　9-6"},
+      {"line": 23650, "label": "13　10-1"},
+      {"line": 24280, "label": "14　10-4"},
+      {"line": 24883, "label": "15　11-1"},
+      {"line": 25873, "label": "16　12-1"},
+      {"line": 26069, "label": "17　[EPILOGUE]"},
+      {"line": 26173, "label": "18　[AFTER STORY]"}
+    ],
+    "route3Chapters": [
+      {"line": 26799, "label": "01　7-1"},
+      {"line": 26844, "label": "02　7-2"},
+      {"line": 26930, "label": "03　7-3"},
+      {"line": 27001, "label": "04　7-4"},
+      {"line": 27779, "label": "05　7-8"},
+      {"line": 28063, "label": "06　7-10"},
+      {"line": 28276, "label": "07　8-1"},
+      {"line": 28595, "label": "08　8-3"},
+      {"line": 28785, "label": "09　8-4"},
+      {"line": 29305, "label": "10　8-5"},
+      {"line": 29428, "label": "11　8-6"},
+      {"line": 29978, "label": "12　9-1"},
+      {"line": 30170, "label": "13　9-2"},
+      {"line": 30418, "label": "14　9-3"},
+      {"line": 30913, "label": "15　9-5"},
+      {"line": 31909, "label": "16　10-1"},
+      {"line": 32433, "label": "17　10-2"},
+      {"line": 32515, "label": "18　10-3"},
+      {"line": 32930, "label": "19　10-5"},
+      {"line": 33264, "label": "20　10-6"},
+      {"line": 33488, "label": "21　10-7"},
+      {"line": 33708, "label": "22　11-1"},
+      {"line": 34256, "label": "23　11-3"},
+      {"line": 34877, "label": "24　[EPILOGUE]"},
+      {"line": 35026, "label": "25　[AFTER STORY]"}
+    ],
+    "route4Chapters": [
+      {"line": 35819, "label": "01　6-6"},
+      {"line": 36414, "label": "02　7-2"},
+      {"line": 37199, "label": "03　7-4"},
+      {"line": 37847, "label": "04　7-7"},
+      {"line": 38565, "label": "05　7-11"},
+      {"line": 39156, "label": "06　7-14"},
+      {"line": 39728, "label": "07　7-15"},
+      {"line": 40402, "label": "08　7-20"},
+      {"line": 40990, "label": "09　7-23"},
+      {"line": 41238, "label": "10　8-1"},
+      {"line": 42319, "label": "11　8-3"},
+      {"line": 43167, "label": "12　8-7"},
+      {"line": 44616, "label": "13　8-10"},
+      {"line": 45187, "label": "14　8-14"},
+      {"line": 46564, "label": "15　8-18"},
+      {"line": 47612, "label": "16　9-2"},
+      {"line": 47945, "label": "17　10-1"},
+      {"line": 48004, "label": "18　[EPILOGUE]"},
+      {"line": 48038, "label": "19　[AFTER STORY]"}
+    ],
+    "route5Chapters": [
+      {"line": 48982, "label": "01　7-1"},
+      {"line": 49681, "label": "02　7-3"},
+      {"line": 50293, "label": "03　7-4"},
+      {"line": 50346, "label": "04　7-5"},
+      {"line": 50659, "label": "05　7-7"},
+      {"line": 50723, "label": "06　8-1"},
+      {"line": 51212, "label": "07　8-2"},
+      {"line": 51261, "label": "08　8-3"},
+      {"line": 51895, "label": "09　8-4"},
+      {"line": 52467, "label": "10　8-6"},
+      {"line": 52536, "label": "11　8-7"},
+      {"line": 53621, "label": "12　8-9"},
+      {"line": 54156, "label": "13　8-11"},
+      {"line": 54973, "label": "14　9-1"},
+      {"line": 55378, "label": "15　9-2"},
+      {"line": 55894, "label": "16　9-4"},
+      {"line": 56546, "label": "17　9-6"},
+      {"line": 57627, "label": "18　10-1"},
+      {"line": 58144, "label": "19　[EPILOGUE]"},
+      {"line": 58201, "label": "20　[AFTER STORY]"}
+    ],
+    "route6Chapters": [
+      {"line": 58901, "label": "01　7-1"},
+      {"line": 59077, "label": "02　7-3"},
+      {"line": 59463, "label": "03　7-5"},
+      {"line": 59878, "label": "04　7-6"},
+      {"line": 60320, "label": "05　7-7"},
+      {"line": 60820, "label": "06　7-9"},
+      {"line": 61413, "label": "07　8-1"},
+      {"line": 62253, "label": "08　9-1"},
+      {"line": 62493, "label": "09　9-2"},
+      {"line": 62811, "label": "10　10-1"},
+      {"line": 63410, "label": "11　[EPILOGUE]"},
+      {"line": 63460, "label": "12　[AFTER STORY]"},
+      {"line": 63841, "label": "13　[AFTER STORY]"},
+      {"line": 64197, "label": "14　[AFTER STORY]"}
+    ],
+    "route7Chapters": [
+      {"line": 64303, "label": "01　7-1"},
+      {"line": 64926, "label": "02　7-2"},
+      {"line": 65432, "label": "03　8-1"},
+      {"line": 65998, "label": "04　8-3"},
+      {"line": 66085, "label": "05　8-4"},
+      {"line": 66355, "label": "06　8-6"},
+      {"line": 66430, "label": "07　9-1"},
+      {"line": 66609, "label": "08　9-2"},
+      {"line": 66666, "label": "09　9-3"},
+      {"line": 67388, "label": "10　9-4"},
+      {"line": 68076, "label": "11　9-6"},
+      {"line": 68380, "label": "12　10-1"},
+      {"line": 69129, "label": "13　[AFTER STORY]"}
+    ],
+  },
+    async loadStart(a) {
+    try {
+        await new Promise((resolve, reject) => {
+            storage.set({
+                key: 'readProgress',
+                value: a.toString(),          // 直接用字符串即可
+                success: resolve,
+                fail: reject
+            });
         });
-        router.push({
-          uri:'pages/detail'
-        })
+        console.log('进度设置成功');
+        goPage(this, 'pages/detail');
+    } catch (error) {
+        console.error('进度设置失败:', error);
+    }
     },
-    back(){ 
-        router.back({
-            uri:'pages/more',
-        }) 
-    }, 
-    last() { 
+    onInit() {
+        initMask(this);
+    },
+
+    onShow() {
+        enterPage(this);
+    },
+    onHide() {
+        resetNav(this);
+    },
+    back(){
+        navBack(this);
+    },
+    last() {
         if (this.page > 1) {
             this.page -= 1;
         } else {
-            this.page = 7;
+            this.page = 6;
         }
     },
-    enter() { 
-        if (this.page < 7) {
+    enter() {
+        if (this.page < 6) {
             this.page += 1;
         } else {
             this.page = 1;
         }
     },
-}; 
-</script> 
+};
+</script>
 
-<style> 
-.page { 
-    background-color: #bbbbbb; 
-    flex-direction: column; 
-    justify-content: flex-start; 
-    align-items: center; 
-} 
-.page1 { 
-    background-color: #ffffff00; 
-    flex-direction: column; 
-    justify-content: flex-start; 
-    align-items: center; 
+<style>
+.page {
+    background-color: #bbbbbb;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+}
+/* 页面切换遮罩（fx 风格横向布帘） */
+.page-transition-mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 336px;
+    height: 480px;
+    background-color: #000000;
+    z-index: 3000;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+.page1 {
+    background-color: #ffffff00;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
     padding:10px;
-} 
+}
 .bcg{
     position: absolute;
     width: 336px;
@@ -450,29 +378,29 @@ export default {
     margin: 20px;
 }
 .scroll{
-    background-color: #ffffff00; 
-    flex-direction: column; 
-    justify-content: flex-start; 
-    align-items: center; 
+    background-color: #ffffff00;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
     flex:1;
 }
-.title { 
+.title {
     font-size: 36px;
     color: #ebebeb;
     font-weight: bold;
-} 
-.title1 { 
+}
+.title1 {
     bottom: 5px;
     position: absolute;
     font-size: 22px;
     color: #757575;
     font-weight: bold;
-} 
-.back-btn { 
+}
+.back-btn {
     position:absolute;
     left:15px;
     top: 15px;
-} 
+}
 .last-btn {
     position: absolute;
     left: 15px;
