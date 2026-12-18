@@ -1,6 +1,6 @@
 <template>
     <div class="page">
-    <img class="bcg" src="/common/bg/画面_黒.jpg"></img>
+    <img class="bcg" src="/common/bg/空_夕_秋.jpg"></img>
 
         <scroll id="mainScroll" class="scroll" scroll-y="{{true}}">
             <div class="page1" if="{{page === 1}}">

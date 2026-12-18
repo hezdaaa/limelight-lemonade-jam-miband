@@ -67,10 +67,13 @@ export function resolveCharacterSprite(characterData, cField, cs) {
 
   // 旧数据：w/h 是画布尺寸，图片文件本身已按 scale 预缩放
   const scale = bodyInfo.scale || poseData.scale || 0.35;
-  // 文件像素按 280px 宽度预缩放；播放器按 300/280 放大回 300px 显示。
-  // 只在计算显示尺寸时放大，bodyLeft/bodyTop 仍是屏幕坐标，不乘这个系数。
+  // LLJ 的 cimg 按 260px 宽基准生成（build_sprites: gscale = 260/avg_w），
+  // 显示时要整体放大 300/260 回到与其他作品一致的 300px 基准。
+  // 注意：这个系数必须同时作用于身体尺寸、表情尺寸、表情偏移和锚点——之前只乘在
+  // zoomed() 里，faceX/faceY 没乘，导致表情相对身体偏移约 15%。
   const SPRITE_DISPLAY_FIX = 300 / 260;
   const zoomed = (v) => Math.max(1, Math.round(v * zoom * SPRITE_DISPLAY_FIX));
+  const disp = (v) => Math.round(v * scale * zoom * SPRITE_DISPLAY_FIX);
 
   const bodyW = zoomed(bodyInfo.w || 100);
   let bodyH = zoomed(bodyInfo.h || 480);
@@ -103,10 +106,10 @@ export function resolveCharacterSprite(characterData, cField, cs) {
 
   if (faceInfo && faceInfo.img && !crossBlockFace) {
     faceImg = `/common/cimg/${faceInfo.img}`;
-    // 相对身体左上角的偏移（画布坐标差 × scale），再乘立绘缩放
-    faceX = Math.round((faceInfo.left - (bodyInfo.left || 0)) * scale * zoom);
-    faceY = Math.round((faceInfo.top - (bodyInfo.top || 0)) * scale * zoom);
-    // 显示框 = 画布尺寸 × scale（= 文件像素），再乘缩放
+    // 相对身体左上角的偏移（画布坐标差 × scale × zoom），与身体一样乘 300/260
+    faceX = disp(faceInfo.left - (bodyInfo.left || 0));
+    faceY = disp(faceInfo.top - (bodyInfo.top || 0));
+    // 显示框 = 画布尺寸 × scale × zoom，与身体同比例
     faceW = zoomed(faceInfo.w * scale);
     faceH = zoomed(faceInfo.h * scale);
     if (bodyH < faceY + faceH) bodyH = faceY + faceH;
@@ -121,7 +124,7 @@ export function resolveCharacterSprite(characterData, cField, cs) {
   const anchorInfo = pickFace('01') || pickFace('1') || faceInfo;
   let anchorCy = faceCy;
   if (anchorInfo && anchorInfo !== faceInfo) {
-    anchorCy = Math.round((anchorInfo.top - (bodyInfo.top || 0)) * scale * zoom)
+    anchorCy = disp(anchorInfo.top - (bodyInfo.top || 0))
       + zoomed(anchorInfo.h * scale) / 2;
   }
   const bodyTop = Math.round(FACE_SCREEN_Y - anchorCy);
