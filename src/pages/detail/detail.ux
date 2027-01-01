@@ -47,21 +47,39 @@
     <image class="sd-preload" src="{{nextSd}}" if="{{nextSd}}"></image>
     <image class="sd-preload" src="{{nextSd0}}" if="{{nextSd0}}"></image>
 
+    <!-- 全屏对话信息（phonechat）背景：必须放在对话框/文字层之前（DOM 顺序=层级），
+         否则铺满整屏会盖住下面的文字且挡住点击 → 无法前进。 -->
+    <image class="phone-bg" src="{{phoneBg}}" if="{{phoneBg}}"
+           onerror="onImageError('phonebg', phoneBg)"></image>
+
     <!-- 对话框（结局时隐藏）
          条件必须返回普通运算符比较：写成 "===" 时开头的冒号+等号会被模板解析成
          标签左尖括号，表达式跑飞后对话框/名字/文字会一起消失且刷不回来 -->
-    <image class="board" src="board.png" onclick="nextPage" if="{{showBoard && !animHideBoard}}"></image>
+    <image class="board" src="board.png" onclick="nextPage" if="{{showBoard && !animHideBoard && !novelOverlay}}"></image>
+    <!-- 全屏对话（novel）底板：与 board 同层（DOM 位置相同），蓝色 50% 不透明全屏，点击逻辑同 board -->
+    <div class="board-novel" onclick="nextPage" if="{{novelOverlay && !animHideBoard}}"></div>
 
-    <!-- 角色名（结局时隐藏） -->
-    <text class="character" style=" color: {{viewed ? readColor : unreadColor}}; font-weight: {{boldText ? 'bold' : 'normal'}};" if="{{showBoard && !animHideBoard}}">{{displayCharacter}}</text>
+    <!-- 角色名（结局时隐藏）；phone 模式改为原全屏层的 .phone-speaker 样式（20px 白字顶部） -->
+    <text class="character {{phoneOverlay ? 'phone-speaker' : ''}}" style=" color: {{phoneOverlay ? '#ffffff' : (viewed ? readColor : unreadColor)}}; font-weight: {{boldText ? 'bold' : 'normal'}};" if="{{showBoard && !animHideBoard && !novelOverlay}}">{{displayCharacter}}</text>
 
-    <!-- 文本内容（结局时隐藏） -->
-    <scroll id="Scroll" class="scroll2" onclick="nextPage" scroll-y="{{true}}" bounces="{{true}}" if="{{!isEnding}}">
+    <!-- 文本内容（结局时隐藏）
+         phone 模式：有手机聊天记录（phoneChats 数组，原作 phonechat 累积气泡）时逐条显示气泡；
+         否则按单条显示（说话人 + 文本，与全屏文字一样用普通文本样式、整屏高度）；
+         novel 模式（全屏小说文本窗）：普通文本样式、整屏高度。 -->
+    <scroll id="Scroll" class="scroll2 {{(novelOverlay || phoneOverlay) ? 'novel-scroll' : ''}}" onclick="nextPage" scroll-y="{{true}}" bounces="{{true}}" if="{{!isEnding && !(phoneOverlay && hasPhoneChats)}}">
       <text class="contect"
         style="color: {{viewed ? readColor : unreadColor}}; font-size: {{currentTextFontSize}}px; font-weight: {{boldText ? 'bold' : 'normal'}};"
         if="{{showText}}">
         {{displayText}}
       </text>
+    </scroll>
+    <!-- 手机聊天多气泡（原作 phonechat 累积列表）：左右气泡 + 图标 -->
+    <scroll id="PhoneChat" class="phone-chat" onclick="nextPage" scroll-y="{{true}}" bounces="{{true}}" if="{{phoneOverlay && hasPhoneChats}}">
+      <div class="chat-row {{item.right === 1 ? 'chat-right' : 'chat-left'}}" for="{{(index, item) in phoneChats}}">
+        <image class="chat-icon" src="/common/chat/{{item.iconImg}}.png" if="{{item.iconImg}}"></image>
+        <image class="chat-stamp" src="/common/chat/{{item.stampImg}}.png" if="{{item.stampImg}}"></image>
+        <text class="chat-text" if="{{item.text}}">{{item.text}}</text>
+      </div>
     </scroll>
     
     <!-- ANOTHER VIEW 标记：原作 bar1/bar2 字幕条的替代，作为页面内容与 SD/立绘/CG/背景同帧切换；
@@ -69,6 +87,12 @@
          方案 A：黑色 20% 阴影（右下偏移 1px）+ 不透明白字；无 wrap，直接相对 .page 定位 -->
     <text class="avtag-shadow" if="{{avTag && !contrlcenterShow}}">anotherview</text>
     <text class="avtag-text" if="{{avTag && !contrlcenterShow}}">anotherview</text>
+
+    <!-- novel 模式（原作 _meswinchange=="novel"，macro.ks novelmode_on）：
+         消息窗切换为全屏小说文本窗（window_novel），无消息框、黑底 stage。
+         不新增独立 overlay：复用现有 Scroll 文本层（novel 时背景已是黑底 stage
+         画面_黒，当页 cgimg 已在 cgimgF 层），仅隐藏对话板/说话人并放大文本。
+         触摸推进沿用 page 的 onclick（playPage）。 -->
 
     <!-- 黑色遮罩层（用于背景切换动画） -->
     <div class="background-mask" style="background-color: {{maskColor}};" if="{{isAnimating}}"></div>
@@ -216,6 +240,15 @@ export default {
     nextSd0: "",
     cgimgF: "",
     avTag: false,  // ANOTHER VIEW 字幕条（原作 bar1/bar2），左上角文字标记
+    phoneOverlay: false,   // 全屏对话信息（phonechat）浮层：phonescreen 层可见时整屏覆盖
+    phoneSpeaker: "",
+    phoneText: "",
+    phoneBg: "",
+    phoneChats: [],
+    hasPhoneChats: false,
+    prevNovelText: "",
+    typeStartIndex: 0,
+    novelOverlay: false,   // novel 模式（原作 _meswinchange=="novel"）：全屏小说文本，无消息框
     nextCgImg: "",
     // 下一句资源预加载：绑定到 1px 透明图，只让图片进缓存，不参与显示
     // 表情差分实时拼装
@@ -362,6 +395,9 @@ export default {
         break;
       case 'face':
         if (this.faceimg === url) this.faceimg = '';
+        break;
+      case 'phonebg':
+        if (this.phoneBg === url) this.phoneBg = '';
         break;
       default: break;
     }
@@ -671,6 +707,12 @@ export default {
     if (this.sd0img !== (n.sd0 || '')) this.sd0img = n.sd0 || '';
     if (this.cgimgF !== (n.cgimg || '')) this.cgimgF = n.cgimg || '';
     this.avTag = !!n.av;
+    this.phoneOverlay = !!n.phone;
+    this.phoneSpeaker = n.phoneSpeaker || "";
+    this.phoneText = n.phoneText || "";
+    this.phoneBg = n.phoneBg || "";
+    this.setPhoneChats(n.phoneChats);
+    this.novelOverlay = !!n.novel;
     if (n.sprite) {
       this.setSprite(n.sprite);
       this.lastCharacterRef = n.characterRef;
@@ -680,8 +722,8 @@ export default {
       this.lastCharacterZoom = 100;
       this.clearSprite();
     }
-    this.character = n.speaker;
-    this.contect = n.text;
+    this.character = n.phoneSpeaker || n.speaker;
+    this.contect = n.phoneText || n.novelText || n.text;
     if (n.fontSize !== undefined) this.updateFieldIfChanged('currentTextFontSize', n.fontSize);
     if (this.animationChoiceScript) {
       this.setChoiceData(this.animationChoiceScript, this.animationChoiceProgressId);
@@ -957,6 +999,12 @@ finishAnimation() {
     this.nextSd0 = '';
     this.nextCgImg = '';
     this.avTag = !!script.av;
+    this.phoneOverlay = !!script.phone;
+    this.phoneSpeaker = script.phoneSpeaker || "";
+    this.phoneText = script.phoneText || "";
+    this.phoneBg = script.phoneBg || "";
+    this.setPhoneChats(script.phoneChats);
+    this.novelOverlay = !!script.novel;
     const newSd = script.sd || "";
     if (this.sdimg !== newSd) this.sdimg = newSd;
     const newSd0 = script.sd0 || "";
@@ -966,8 +1014,8 @@ finishAnimation() {
     // 直接应用立绘（实时拼装）
     this.applyCharacter(script.character || "", false, script.cs);
     this.updateImageIfNeeded('characterimg', this.characterimg, 'character');
-    this.character = script.speaker || "";
-    const parsed = this.parseTextFontSize(script.text || "", script.fs || 100);
+    this.character = script.phoneSpeaker || script.speaker || "";
+    const parsed = this.parseTextFontSize(script.phoneText || script.novelText || script.text || "", script.fs || 100);
     this.contect = parsed.text;
     this.updateFieldIfChanged('currentTextFontSize', parsed.fontSize);
     this.setChoiceData(script, progressId);
@@ -1086,6 +1134,26 @@ finishAnimation() {
   clearSprite() {
     if (this.characterimg) this.characterimg = '';
     if (this.faceimg) this.faceimg = '';
+  },
+  setPhoneChats(chats) {
+    const ICONS = ['anj', 'ena', 'mik', 'mor', 'nay', 'rir', 'tuk', 'yuk'];
+    const list = Array.isArray(chats) ? chats.map((it) => {
+      const rawIcon = it && it.icon !== undefined ? (it.icon || '') : ((it && it[0]) || '');
+      const rawText = it && it.icon !== undefined ? (it.text || '') : ((it && it[2]) || '');
+      const rawStamp = it && it.icon !== undefined ? (it.stamp || '') : ((it && it[3]) || '');
+      // 图标文件名是 chaticon_<icon>.png（icon 不在资源表里时隐藏头像，避免破图）
+      const iconImg = ICONS.indexOf(rawIcon) >= 0 ? ('chaticon_' + rawIcon) : '';
+      return {
+        icon: rawIcon,
+        iconImg: iconImg,
+        right: (it && (it.right !== undefined ? it.right : it[1])) ? 1 : 0,
+        text: rawText,
+        stamp: rawStamp,
+        stampImg: rawStamp ? rawStamp.toLowerCase() : ''
+      };
+    }) : [];
+    this.phoneChats = list;
+    this.hasPhoneChats = list.length > 0;
   },
   // 把所有“该不该显示文字”的条件合成一次，避免各处各写一套漏掉一个
   syncTextVisibility() {
@@ -1504,8 +1572,8 @@ finishAnimation() {
       const backgroundScaleClass = this.getBackgroundScaleClass(100, script.blur);
       
       let newBackground = script.background || "";
-      const newCharacter = script.speaker || "";
-      const newContect = script.text || "";
+      const newCharacter = script.phoneSpeaker || script.speaker || "";
+      const newContect = script.phoneText || script.novelText || script.text || "";
       let newCg = script.cg || "";
       const newCharacterImg = script.character || "";
       let newSd = script.sd || "";
@@ -1552,6 +1620,13 @@ finishAnimation() {
         sd0: newSd0,
         cgimg: newCgImg,
         av: !!script.av,
+        novel: !!script.novel,
+        phone: !!script.phone,
+        phoneSpeaker: script.phoneSpeaker || "",
+        phoneText: script.phoneText || "",
+        phoneBg: script.phoneBg || "",
+        phoneChats: script.phoneChats || [],
+        novelText: script.novelText || "",
         sprite: nextSprite,
         characterRef: newCharacterImg,
         zoom: script.cs,
@@ -1573,6 +1648,13 @@ finishAnimation() {
             sd0: newSd0,
             cgimg: newCgImg,
             av: !!script.av,
+            novel: !!script.novel,
+            phone: !!script.phone,
+            phoneSpeaker: script.phoneSpeaker || "",
+            phoneText: script.phoneText || "",
+            phoneBg: script.phoneBg || "",
+            phoneChats: script.phoneChats || [],
+            novelText: script.novelText || "",
             sprite: nextSprite,
             characterRef: newCharacterImg,
             zoom: script.cs,
@@ -1590,6 +1672,12 @@ finishAnimation() {
           this.nextCgImg = '';
           this.applyCharacter(newCharacterImg, false, script.cs);
           this.avTag = !!script.av;
+          this.phoneOverlay = !!script.phone;
+          this.phoneSpeaker = script.phoneSpeaker || "";
+          this.phoneText = script.phoneText || "";
+          this.phoneBg = script.phoneBg || "";
+          this.setPhoneChats(script.phoneChats);
+          this.novelOverlay = !!script.novel;
           this.updateImageIfNeeded('currentBackground', newBackground, 'background');
           this.updateFieldIfChanged('currentBackgroundScaleClass', backgroundScaleClass);
           this.updateImageIfNeeded('cgimg', newCg, 'cg');
@@ -1658,8 +1746,13 @@ finishAnimation() {
   startTypewriter() {
     this.timers.clear('typewriter');
     const source = String(this.contect || '');
-    this.displayText = "";
-    this.currentTextIndex = 0;
+    // novel 叠加显示：上一页已显示的前缀不需要重播打字机（只对新增部分逐字）
+    let startIdx = 0;
+    if (this.novelOverlay && this.prevNovelText && source.indexOf(this.prevNovelText) === 0) {
+      startIdx = this.prevNovelText.length;
+    }
+    this.displayText = startIdx > 0 && startIdx < source.length ? source.substring(0, startIdx) : "";
+    this.currentTextIndex = startIdx;
     this.isTyping = true;
     this.typewriterStart = Date.now();
     // 逐字显示：按“每个字该出现的时间”预计算时间表，再按帧循环检查。
@@ -1679,12 +1772,13 @@ finishAnimation() {
     const finish = () => {
       this.isTyping = false;
       this.timers.clear('typewriter');
+      if (this.novelOverlay) this.prevNovelText = String(this.contect || ""); else this.prevNovelText = "";
       scrollToBottom();
       if (this.isAutoing) this.scheduleNextPage();
     };
     const tick = () => {
       if (!this.isTyping) return;
-      const elapsed = Date.now() - this.typewriterStart;
+      const elapsed = Date.now() - this.typewriterStart + (startIdx > 0 ? times[startIdx] : 0);
       // 找到按时间表在当前 elapsed 应显示的字数（单调推进，不回头）
       let idx = this.currentTextIndex;
       while (idx < total && times[idx + 1] <= elapsed) idx++;
@@ -1711,6 +1805,7 @@ finishAnimation() {
     this.timers.clear('typewriter');
     this.displayText = this.contect;
     this.isTyping = false;
+    if (this.novelOverlay) this.prevNovelText = String(this.contect || ""); else this.prevNovelText = "";
     const now = Date.now();
     if (now - this.lastScrollTime > this.scrollThrottleDelay) {
       this.$element('Scroll').scrollTo({ top: 9999, behavior: 'smooth' });
@@ -2041,6 +2136,9 @@ finishAnimation() {
   z-index: 1000;
 }
 
+/* 全屏对话（novel）底板：蓝色 50% 不透明全屏（替代 board），点击推进与 board 相同 */
+.board-novel { position: absolute; top: 0; left: 0; width: 336px; height: 480px; background-color: rgba(0, 0, 255, 0.5); }
+
 /* 对话框 */
 .board{
   position: absolute;
@@ -2078,6 +2176,12 @@ finishAnimation() {
   font-weight: 100;
   color: #d495d4;
 }
+
+/* novel 模式全屏文本窗（原作 _meswinchange=="novel"，window_novel oy:0）：
+   整屏覆盖，黑底由 stage 画面_黒提供，仅显示白字文本。
+   不新增 overlay 节点：把原 Scroll 文本层本身当全屏窗（样式与原 .novel-scroll/.novel-text 一致） */
+.novel-scroll { top: 30px; bottom: 0; left: 15px; right: 15px; }
+.novel-text { word-break: break-word; }
 
 /* 选择选项样式 - 支持滚动以容纳5个及以上选项 */
 .choose {
@@ -2123,6 +2227,20 @@ finishAnimation() {
    字号 17px 使 11 个西文字符 ≈ 96px，与“停止快进”4 个汉字（24px）等宽 */
 .avtag-shadow { position: absolute; left: 31px; top: 26px; font-size: 17px; color: rgba(0,0,0,0.2); }
 .avtag-text { position: absolute; left: 30px; top: 25px; font-size: 17px; color: #ffffff; }
+
+/* 全屏对话信息（phonechat）：phone-bg 独立 <image> 铺满居中（object-fit: cover），
+   放在对话框/文字层之前（DOM 顺序=层级）；发言人与对白沿用原先全屏层的样式 */
+.phone-bg { position: absolute; top: 0; left: 0; width: 336px; height: 480px; object-fit: cover; object-position: center; }
+.phone-speaker { position: absolute; top: 40px; left: 30px; right: 30px; font-size: 20px; color: #ffffff; }
+.phone-text { word-break: break-word; }
+/* 手机聊天多气泡（原作 phonechat 累积气泡，整屏可滚动） */
+.phone-chat { position: absolute; top: 0; left: 0; width: 336px; height: 480px; flex-direction: column; padding: 60px 12px 12px 12px; }
+.chat-row { flex-direction: row; align-items: flex-start; margin-bottom: 8px; }
+.chat-left { justify-content: flex-start; }
+.chat-right { justify-content: flex-end; }
+.chat-icon { width: 32px; height: 32px; border-radius: 16px; margin-right: 6px; }
+.chat-stamp { width: 96px; height: 128px; margin-right: 6px; }
+.chat-text { font-size: 16px; line-height: 22px; color: #333333; background-color: #ffffff; padding: 6px 8px; border-radius: 8px; max-width: 230px; word-break: break-word; }
 
 /* 控制中心页面样式 */
 .page1{
