@@ -1,6 +1,6 @@
 <template>
     <div class="page">
-    <img class="bcg" src="/common/bg/空_夕_秋.jpg"></img>
+    <img class="bcg" src="/common/bg/空_夕_夏.jpg"></img>
 
         <scroll id="mainScroll" class="scroll" scroll-y="{{true}}">
             <div class="page1" if="{{page === 1}}">
@@ -291,11 +291,11 @@ export default {
         if (this.page > 1) {
             this.page -= 1;
         } else {
-            this.page = 6;
+            this.page = 7;
         }
     },
     enter() {
-        if (this.page < 6) {
+        if (this.page < 7) {
             this.page += 1;
         } else {
             this.page = 1;
